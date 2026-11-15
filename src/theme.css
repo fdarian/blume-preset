@@ -382,20 +382,21 @@ header {
 		color: var(--preset-faint);
 	}
 
-	header[data-blume-header] > div:last-child a {
+	/* :not(dialog *) keeps these row-sized rules off the search dialog, which lives inside this row */
+	header[data-blume-header] > div:last-child a:not(dialog *) {
 		padding-inline: 0.5rem;
 		font-size: 0.7rem;
 		font-weight: 400;
 		color: var(--preset-faint);
 	}
 
-	header[data-blume-header] > div:last-child button {
+	header[data-blume-header] > div:last-child button:not(dialog *) {
 		width: 1.75rem;
 		height: 1.75rem;
 		color: var(--preset-faint);
 	}
 
-	header[data-blume-header] > div:last-child svg {
+	header[data-blume-header] > div:last-child svg:not(dialog *) {
 		width: 0.9rem;
 		height: 0.9rem;
 	}
@@ -422,6 +423,11 @@ header {
 		padding-block: 0;
 		background: transparent;
 		pointer-events: none;
+	}
+
+	/* pointer-events inherits through the DOM, so the dialog would stay dead under the emptied row above */
+	header[data-blume-header] > div:last-child dialog {
+		pointer-events: auto;
 	}
 
 	:root:has([data-preset-sidebar-footer]):not(
